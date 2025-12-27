@@ -5,12 +5,24 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12.7"
 dependencies = [
+    "flash-attn>=2.8.3",
     "ipykernel>=7.1.0",
     "matplotlib>=3.10.8",
     "numpy>=2.4.0",
     "pandas>=2.3.3",
+    "ray[default]==2.51.1",
+    "skyrl-train>=0.3.0",
     "torch>=2.9.1",
     "torchvision>=0.24.1",
     "tqdm>=4.67.1",
     "wandb>=0.23.1",
+    "flashinfer-jit-cache"
 ]
+
+[tool.uv.sources]
+flashinfer-jit-cache = { index = "flashinfer-cu128" }
+
+[[tool.uv.index]]
+name = "flashinfer-cu128"
+url = "https://flashinfer.ai/whl/cu128"
+explicit = true
